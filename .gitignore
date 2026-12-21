@@ -9,3 +9,4 @@ next-env.d.ts
 private-demo-data
 private-drafts
 demo-screenshots
+.claude/

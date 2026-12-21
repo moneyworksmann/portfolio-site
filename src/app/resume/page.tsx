@@ -1,50 +1,64 @@
 import Link from "next/link";
-import { ME, EXPERIENCE, COURSEWORK, SKILLS } from "@/content/site";
+import R from "@/content/resume.json";
 import PrintButton from "./PrintButton";
 
 export const metadata = { title: "Résumé" };
 
-/** The résumé as a page (printable to PDF from the browser). Phone number left out on purpose. */
+type Proj = { title: string; stack: string; when: string; points: string[] };
+const PROJ = R.projects as Record<string, Proj>;
+
+/** The résumé as a page, printable from the browser. Same source as the Word file. No phone number. */
 export default function Resume() {
+  const v = R.variants["data-ai"];
   return (
-    <main className="max-w-[820px] mx-auto px-5 py-16 print:py-0">
-      <div className="flex flex-wrap items-start justify-between gap-4 print:hidden mb-10">
-        <Link href="/" className="small text-[var(--ink-soft)] hover:text-[var(--ink)]">← {ME.name}</Link>
-        <PrintButton />
+    <div className="wrap py-14 max-w-[880px]">
+      <div className="no-print flex flex-wrap items-center justify-between gap-4 mb-10">
+        <Link href="/" className="underline underline-offset-4 small">Back to the notebook</Link>
+        <div className="flex gap-3"><a className="btn btn-outline" href="/Mann-Patel-Resume.pdf">Download PDF</a><PrintButton /></div>
       </div>
-      <header>
-        <h1 className="text-[40px] font-medium tracking-tight leading-none">{ME.name}</h1>
-        <p className="mt-3 small text-[var(--ink-soft)]">
-          <a href={`mailto:${ME.email}`} className="prose-link">{ME.email}</a> · <a href={ME.linkedin} className="prose-link">linkedin.com/in/mann-patel-b3a012298</a>
-        </p>
-      </header>
-      <Section title="Education">
-        <Row a={ME.school} b="New Brunswick, NJ" />
-        <Row a={`${ME.degree} · GPA ${ME.gpa}`} b={`Jan 2023 – Dec 2026`} soft />
-        <p className="small mt-2"><span className="text-[var(--ink-soft)]">Coursework:</span> {COURSEWORK.join(", ")}</p>
-      </Section>
-      <Section title="Experience">
-        {EXPERIENCE.map((e) => (
-          <div key={e.org} className="mb-5">
-            <Row a={e.org} b={e.where} />
-            <Row a={e.role} b={e.when} soft />
-            <ul className="mt-1.5 list-disc pl-5 small space-y-0.5">{e.points.map((x) => <li key={x}>{x}</li>)}</ul>
-          </div>
-        ))}
-      </Section>
-      <Section title="Projects">
-        <p className="small">Whale Tracker (13F holdings, Next.js/SQLite) · QuantFlow (point-in-time signal engine, Python/DuckDB) · Equity research agents (16-agent report generator) · Credit-risk SQL pipeline · SkyFuel AI (XGBoost + SHAP surrogate). Demos at this site&apos;s /work.</p>
-      </Section>
-      <Section title="Skills">
-        {Object.entries(SKILLS).map(([k, v]) => <p key={k} className="small"><span className="text-[var(--ink-soft)]">{k}:</span> {v.join(", ")}</p>)}
-      </Section>
-    </main>
+      <div className="panel p-6 md:p-12">
+        <header>
+          <h1 className="text-[36px] font-semibold tracking-tight leading-none">{R.name}</h1>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 small muted">{R.contact.map((c) => <li key={c}>{c}</li>)}</ul>
+        </header>
+        <Sec title="Education">
+          {R.education.map((e) => (
+            <div key={e.degree} className="mb-3">
+              <Row a={e.school} b={e.where} />
+              <Row a={e.degree} b={e.when} muted />
+            </div>
+          ))}
+          <p className="small"><span className="muted">Coursework:</span> {R.coursework}</p>
+        </Sec>
+        <Sec title="Experience">
+          {R.experience.map((e) => (
+            <div key={e.org} className="mb-5">
+              <Row a={e.org} b={e.where} />
+              <Row a={e.role} b={e.when} muted />
+              <ul className="mt-2 list-disc pl-5 small space-y-1">{e.points.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          ))}
+        </Sec>
+        <Sec title="Projects">
+          {v.projects.map((k) => PROJ[k]).filter((p) => p.points.length).map((p) => (
+            <div key={p.title} className="mb-5">
+              <Row a={p.title} b={p.when} />
+              <p className="small muted">{p.stack}</p>
+              <ul className="mt-2 list-disc pl-5 small space-y-1">{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          ))}
+        </Sec>
+        <Sec title="Skills">
+          {v.skills.map(([k, s]) => <p key={k} className="small"><span className="font-medium">{k}:</span> {s}</p>)}
+        </Sec>
+      </div>
+    </div>
   );
 }
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return <section className="mt-10"><h2 className="label text-[var(--ink-soft)] pb-2 mb-4" style={{ borderBottom: "1px solid var(--line-light)" }}>{title.toUpperCase()}</h2>{children}</section>;
+function Sec({ title, children }: { title: string; children: React.ReactNode }) {
+  return <section className="mt-9"><h2 className="font-semibold pb-2 mb-4" style={{ borderBottom: "1px solid var(--rule)" }}>{title}</h2>{children}</section>;
 }
-function Row({ a, b, soft }: { a: string; b: string; soft?: boolean }) {
-  return <div className={`flex flex-wrap justify-between gap-x-4 ${soft ? "small text-[var(--ink-soft)]" : "font-medium"}`}><span>{a}</span><span className={soft ? "mono" : "small text-[var(--ink-soft)] font-normal"}>{b}</span></div>;
+function Row({ a, b, muted }: { a: string; b: string; muted?: boolean }) {
+  return <div className={`flex flex-wrap justify-between gap-x-4 ${muted ? "small muted" : "font-medium"}`}><span>{a}</span><span className={muted ? "" : "small muted font-normal"}>{b}</span></div>;
 }

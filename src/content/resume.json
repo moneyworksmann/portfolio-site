@@ -1,0 +1,165 @@
+{
+  "_note": "One source for the web résumé, the Word file and the PDF. Every claim is from the December 2026 CV or a recorded run (demo-data/*/FACTS.md). Phone number is not stored here; the private PDF adds it from private-drafts/contact.json.",
+  "name": "Mann Patel",
+  "contact": [
+    "mhpatel1836@gmail.com",
+    "linkedin.com/in/mannpatel1836",
+    "github.com/moneyworksmann",
+    "mann-patel-akshar-brahm.vercel.app"
+  ],
+  "education": [
+    {
+      "school": "Rutgers University",
+      "where": "Newark, NJ",
+      "degree": "Master of Science in Quantitative Finance",
+      "when": "Jan 2027 – Dec 2027 (expected)"
+    },
+    {
+      "school": "Rutgers University",
+      "where": "New Brunswick, NJ",
+      "degree": "Bachelor of Science in Finance and Accounting; GPA 3.7",
+      "when": "Aug 2023 – Dec 2026"
+    }
+  ],
+  "coursework": "Portfolio Theory, Quantitative Methods for Financial Engineering, Investment Analysis, Corporate Finance, Audit Analytics",
+  "experience": [
+    {
+      "org": "Rutgers Student Affairs",
+      "where": "New Brunswick, NJ",
+      "role": "Business Office Assistant",
+      "when": "May 2026 – Aug 2026",
+      "points": [
+        "Extracted and maintained financial records in an Oracle database, reconciled them in Excel and built Tableau views of spending trends, budget variances and transaction patterns.",
+        "Moved daily financial reporting from manual spreadsheets to Tableau dashboards fed from Oracle and Excel, reducing manual reporting time and giving the office live visibility into budget performance."
+      ]
+    },
+    {
+      "org": "Rutgers Business School",
+      "where": "Piscataway, NJ",
+      "role": "Teaching Assistant",
+      "when": "Jan 2026 – Present",
+      "points": [
+        "Design exams with the professor for Intermediate Accounting 2 and lead tutoring sessions for groups of up to 10 students, turning accounting standards into worked examples."
+      ]
+    }
+  ],
+  "projects": {
+    "quantum": {
+      "title": "Quantum Portfolio Selection and Option Pricing",
+      "stack": "Python, Qiskit, Qiskit Aer, Qiskit IBM Runtime",
+      "when": "Dec 2026",
+      "points": []
+    },
+    "skyfuel": {
+      "title": "SkyFuel AI: ML Surrogate for Flight Fuel Burn",
+      "stack": "Python, XGBoost, scikit-learn, SHAP, DuckDB",
+      "when": "Dec 2026",
+      "points": [
+        "Trained a linear-trend plus XGBoost model on 930 physics-labeled A320 flights (618,581 trajectory points): 4.7% MAPE and R² 0.982 on a time split, 6.1% MAPE on a fully held-out route.",
+        "Found that plain XGBoost scored 4.3% in-sample but 64.3% on an unseen route, then added the physics-shaped trend, a leakage check that rejects features unknown at dispatch, and per-flight SHAP explanations."
+      ]
+    },
+    "credit": {
+      "title": "Credit-Risk SQL Pipeline",
+      "stack": "SQL, SQLite, Python, Tableau",
+      "when": "Aug 2026",
+      "points": [
+        "Cleaned 41,200 messy loan records to 40,000 entirely in SQL (window-function deduplication, type casting, median imputation, 99th-percentile capping) with zero parse failures.",
+        "Modeled default rates by grade (6.0% for A to 59.3% for G), term and purpose, and published the results to a Tableau dashboard."
+      ]
+    },
+    "quantflow": {
+      "title": "QuantFlow: Point-in-Time Signal Engine",
+      "stack": "Python, pandas, NumPy, DuckDB",
+      "when": "Aug 2026 – Dec 2026",
+      "points": [
+        "Built a survivorship-aware backtester over the historical S&P 500 and Nasdaq-100 with 10 bps costs per side and a two-session execution lag, sharing one code path between backtest and live signals.",
+        "Reported that the momentum and mean-reversion blend trailed SPY (7.0% vs 13.1% CAGR, 2015–2026) and traced why: beta 0.69 and a negative beta-hedged return."
+      ]
+    },
+    "whale": {
+      "title": "Whale Tracker: SEC 13F Analytics",
+      "stack": "Next.js, TypeScript, SQLite, SEC EDGAR",
+      "when": "Sep 2026",
+      "points": [
+        "Ingested 153 13F filings (141,170 holdings) from SEC EDGAR, mapped CUSIPs to tickers and computed quarter-over-quarter position changes and cross-fund overlap."
+      ]
+    },
+    "optimizer": {
+      "title": "Portfolio Optimizer and PRISM Risk Score",
+      "stack": "Python, Flask, SciPy, Chart.js",
+      "when": "Jun 2026 – Jul 2026",
+      "points": [
+        "Built a Flask app that reads holdings from CSV, Excel or screenshots (Tesseract OCR), runs SciPy mean-variance optimization and scores risk 0–100 across four factors, served as a REST API with sub-5-second responses."
+      ]
+    },
+    "agents": {
+      "title": "Multi-Agent AI Systems",
+      "stack": "Python, FastAPI, pytest",
+      "when": "Sep 2026 – Nov 2026",
+      "points": [
+        "Built a 16-agent equity-research system with typed contracts and a small-business agent runtime with schema validation, an audit log and a guard that blocks drafts containing unsourced numbers (322 of 323 tests passing)."
+      ]
+    },
+    "argonaut": {
+      "title": "Global Multi-Factor Strategy, Argonaut Capital Management",
+      "stack": "Bloomberg PORT, Trendlyne",
+      "when": "Apr 2026",
+      "points": [
+        "Built a multi-factor equity screen across the US, Japan and India; 9-year backtests reached up to 394% cumulative return with a Sharpe ratio of 0.96."
+      ]
+    }
+  },
+  "variants": {
+    "data-ai": {
+      "label": "Data and AI roles (IBM Associate Data Engineer, Data Scientist & AI)",
+      "projects": [
+        "skyfuel",
+        "credit",
+        "quantflow",
+        "whale",
+        "optimizer",
+        "agents"
+      ],
+      "skills": [
+        [
+          "Languages",
+          "Python, SQL (SQLite, DuckDB, PostgreSQL, MySQL), TypeScript, R, HTML/CSS"
+        ],
+        [
+          "Data and ML",
+          "pandas, NumPy, SciPy, scikit-learn, XGBoost, SHAP, Flask, FastAPI, REST APIs"
+        ],
+        [
+          "Tools",
+          "Git and GitHub, Tableau, Oracle EPBCS, Bloomberg Terminal, Excel, UiPath, IDEA"
+        ]
+      ]
+    },
+    "quantum": {
+      "label": "Quantum roles (IBM Quantum Algorithm Engineer)",
+      "projects": [
+        "quantum",
+        "skyfuel",
+        "quantflow",
+        "optimizer",
+        "credit",
+        "argonaut"
+      ],
+      "skills": [
+        [
+          "Quantum",
+          "Qiskit (circuits, primitives, transpiler), Qiskit Aer noise models, QAOA, amplitude estimation, readout-error mitigation"
+        ],
+        [
+          "Languages and ML",
+          "Python, SQL, TypeScript, R; NumPy, SciPy, pandas, scikit-learn, XGBoost"
+        ],
+        [
+          "Tools",
+          "Git and GitHub, Tableau, Oracle EPBCS, Bloomberg Terminal, Excel"
+        ]
+      ]
+    }
+  }
+}

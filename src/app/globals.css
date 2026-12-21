@@ -1,99 +1,178 @@
+/* Altitude and pace — Mann Patel. Home is a skydive, project pages are races.
+   Every colour and font is a token here; components never use literal colours. */
 @import "tailwindcss";
 
-/* Tokens from DESIGN.md. Pages use these names, never raw values. */
 :root {
-  --white: #ffffff;
-  --night: #17181b;
-  --night-2: #202227;
-  --ink: #1c2a44;
-  --ink-soft: #5b6678;
-  --paper: #f2f0ea;
-  --paper-soft: #a3a6ad;
-  --line-dark: #2c2f36;
-  --line-light: #e6e4de;
-  --focus: #7aa0ff;
-  --pos: #4cc38a;
-  --neg: #ff7b7b;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --wrap: 1200px;
 
-  --t-work: #7fd3e6;    --t-work-ink: #10222b;
-  --t-now: #f3d36b;     --t-now-ink: #2a2208;
-  --t-writing: #e9845c; --t-writing-ink: #2a120a;
-  --t-about: #c4dc6a;   --t-about-ink: #1d2508;
-  --t-resume: #1c2a44;  --t-resume-ink: #ffffff;
-  --t-demos: #8a3b56;   --t-demos-ink: #ffffff;
-  --t-linkedin: #c9b5ea; --t-linkedin-ink: #1f1630;
-  --t-contact: #a7744f; --t-contact-ink: #ffffff;
+  /* Day (light) */
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --fg: #11151c;
+  --muted: #4f5866;
+  --line: #d8dde5;
+  --accent: #e8521b;        /* track orange: actions, the course */
+  --accent-ink: #ffffff;
+  --volt: #5f7d00;          /* volt, darkened for contrast on light */
+  --volt-bg: #e9f7b8;
+  --pr: #176c3c;  --pr-bg: #dff3e6;
+  --dnf: #b3261e; --dnf-bg: #fbe6e4;
+  --wall: #8a5a00; --wall-bg: #f8edd5;
+  --on: #1b4fd6;  --on-bg: #e4ebfd;
+  --focus: #1b4fd6;
 
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Sky (home), interpolated by script as you fall */
+  --sky-high: #0d2a55;
+  --sky-mid: #4b8bd6;
+  --sky-low: #9cc7ef;
+  --horizon: #f4b06b;
+  --ground: #1d2a22;
+  --cloud: #ffffff;
+  --on-sky: #ffffff;
+  --on-sky-muted: #dbe7f7;
+  --canopy: #e8521b;
+  --canopy-2: #11151c;
+
+  /* Track (projects) */
+  --track: #f3f5f8;
+  --lane: #e2e6ec;
+  --lane-line: #ffffff;
+  --watch-bg: #0b0d10;
+  --watch-fg: #f2f3f0;
+  --watch-muted: #9aa3ae;
+  --watch-volt: #d4ff3a;
+
+  /* Demo components' original token names, mapped onto this theme */
+  --night: var(--bg);
+  --night-2: var(--surface);
+  --paper: var(--fg);
+  --paper-soft: var(--muted);
+  --line-dark: var(--line);
+  --line-light: var(--line);
+  --ink-soft: var(--muted);
+  --white: var(--surface);
+  --pos: var(--pr);
+  --neg: var(--dnf);
   color-scheme: light;
 }
 
+[data-theme="dark"] {
+  --bg: #0f1115;
+  --surface: #171a20;
+  --fg: #f2f3f0;
+  --muted: #a6adb8;
+  --line: #2a2f38;
+  --accent: #ff6a2b;
+  --accent-ink: #11151c;
+  --volt: #d4ff3a;
+  --volt-bg: #2c3410;
+  --pr: #5fd38f;  --pr-bg: #15301f;
+  --dnf: #ff8a80; --dnf-bg: #3a1714;
+  --wall: #f3c262; --wall-bg: #3a2c0c;
+  --on: #8fb0ff;  --on-bg: #17244a;
+  --focus: #8fb0ff;
+
+  /* Night jump */
+  --sky-high: #05070f;
+  --sky-mid: #0e1a3a;
+  --sky-low: #1d3260;
+  --horizon: #6a4a8a;
+  --ground: #0b0f0c;
+  --cloud: #c9d3e6;
+  --cloud-o: .12;
+  --on-sky-muted: #b9c6dc;
+
+  --track: #0f1115;
+  --lane: #1b1f26;
+  --lane-line: #2c313a;
+  color-scheme: dark;
+}
+
+html, body { overflow-x: clip; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--font-sans); font-size: 17px; line-height: 1.6; }
-.night { background: var(--night); color: var(--paper); color-scheme: dark; }
-.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-sans); font-size: 18px; line-height: 1.55; }
 a { color: inherit; }
-.prose-link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.prose-link:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
 
-.display { font-weight: 500; letter-spacing: -0.03em; line-height: 0.95; font-size: clamp(56px, 11vw, 112px); }
-.statement { font-weight: 500; letter-spacing: -0.015em; line-height: 1.12; font-size: clamp(30px, 4.2vw, 44px); }
-.h2 { font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; font-size: 28px; }
-.h3 { font-weight: 600; line-height: 1.35; font-size: 20px; }
-.small { font-size: 14px; line-height: 1.45; }
-.label { font-size: 12px; line-height: 1.4; letter-spacing: 0.04em; }
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: 20px; }
+@media (min-width: 768px) { .wrap { padding-inline: 40px; } }
 
-/* Buttons */
-.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 10px; font-weight: 500; font-size: 15px; text-decoration: none; border: 1px solid currentColor; transition: background .15s, color .15s; }
-.btn-primary { background: var(--ink); color: var(--white); border-color: var(--ink); }
-.btn-primary:hover { background: var(--white); color: var(--ink); }
-.night .btn-primary { background: var(--paper); color: var(--night); border-color: var(--paper); }
-.night .btn-primary:hover { background: var(--night); color: var(--paper); }
-.btn-quiet { border-color: transparent; padding: 0 4px; }
-.btn-quiet:hover { text-decoration: underline; text-underline-offset: 4px; }
+.display { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.88; font-size: clamp(64px, 12vw, 168px); overflow-wrap: break-word; min-width: 0; }
+.h1 { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; line-height: 0.92; font-size: clamp(48px, 7.5vw, 104px); overflow-wrap: break-word; min-width: 0; }
+.h2 { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; line-height: 0.95; font-size: clamp(36px, 5vw, 64px); overflow-wrap: break-word; min-width: 0; }
+.h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.05; font-size: clamp(24px, 2.4vw, 30px); }
+.lede { font-size: clamp(19px, 1.8vw, 23px); line-height: 1.45; }
+.small { font-size: 16px; line-height: 1.5; }
+.tiny { font-size: 14px; line-height: 1.45; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.prose { max-width: 64ch; }
 
-/* Faint grid lines on dark pages, kept away from the text column */
-.grid-lines { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.grid-lines i { position: absolute; background: var(--line-dark); }
+/* Buttons: one primary, one outline */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 17px; text-decoration: none;
+  background: var(--accent); color: var(--accent-ink); border: 2px solid var(--accent); cursor: pointer; font-family: inherit;
+  transition: transform .15s ease, background-color .15s ease, color .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn-outline { background: transparent; color: inherit; border-color: currentColor; }
+.btn-outline:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.on-sky .btn-outline:hover { background: var(--on-sky); color: var(--sky-high); border-color: var(--on-sky); }
 
-/* Tile menu */
-dialog.menu { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--white); }
-dialog.menu::backdrop { background: transparent; }
-.tiles { display: grid; gap: 6px; height: 100%; padding: 6px;
-  grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(6, 1fr);
-  grid-template-areas:
-    "work work work work work now now now now now now now"
-    "work work work work work writing writing writing writing demos demos demos"
-    "about about about about mark writing writing writing writing demos demos demos"
-    "about about about about resume resume resume resume resume linkedin linkedin linkedin"
-    "contact contact contact contact resume resume resume resume resume linkedin linkedin linkedin"
-    "contact contact contact contact close close close close close close close close"; }
-.tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 16px 18px; text-decoration: none; font-size: clamp(20px, 2.4vw, 32px); font-weight: 500; letter-spacing: -0.015em; transition: filter .15s; min-height: 72px; }
-.tile:hover { filter: brightness(1.04) saturate(1.05); }
-.tile small { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0; font-weight: 400; opacity: .85; }
-@media (max-width: 720px) {
-  .tiles { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: minmax(96px, auto); overflow-y: auto;
-    grid-template-areas: "work work" "now writing" "demos about" "resume linkedin" "contact mark" "close close"; }
-}
+/* Verdict stamps */
+.stamp { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; padding: 3px 12px; border-radius: 999px; white-space: nowrap; }
+.s-kept { background: var(--pr-bg); color: var(--pr); }
+.s-rejected { background: var(--dnf-bg); color: var(--dnf); }
+.s-mixed { background: var(--wall-bg); color: var(--wall); }
+.s-open { background: var(--on-bg); color: var(--on); }
 
-@media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
-}
+/* ---------- Sky (home) ---------- */
+.sky { position: relative; color: var(--on-sky); background: var(--sky-now, var(--sky-high)); transition: background-color .2s linear; }
+.sky-muted { color: var(--on-sky-muted); }
+.cloud { position: absolute; border-radius: 50%; background: var(--cloud); filter: blur(30px); opacity: var(--cloud-o, .32); pointer-events: none; will-change: transform; }
+.streaks { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; opacity: var(--streak-o, 0); transition: opacity .4s ease; }
+.streaks i { position: absolute; top: 100%; width: 1px; height: 120px; background: var(--cloud); opacity: .35; animation: streak var(--streak-s, .7s) linear infinite; }
+@keyframes streak { to { transform: translateY(-140vh); } }
+.sky-card { background: color-mix(in srgb, var(--sky-high) 55%, transparent); border: 1px solid color-mix(in srgb, var(--on-sky) 22%, transparent); border-radius: 18px; backdrop-filter: blur(6px); }
+.sky-card:hover { border-color: color-mix(in srgb, var(--on-sky) 55%, transparent); }
+.ground { background: var(--ground); color: var(--on-sky); }
 
-/* Blog post body on dark */
-.post { max-width: 68ch; }
-.post h2 { font-size: 24px; font-weight: 500; letter-spacing: -0.01em; margin: 2.2em 0 .6em; }
-.post h3 { font-size: 19px; font-weight: 600; margin: 1.8em 0 .5em; }
+/* Altimeter HUD */
+.alti { position: fixed; left: 16px; bottom: 16px; z-index: 30; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--sky-high) 70%, transparent); color: var(--on-sky); border: 1px solid color-mix(in srgb, var(--on-sky) 25%, transparent); backdrop-filter: blur(8px); }
+.alti svg { display: block; }
+.alti { transition: opacity .3s ease, transform .3s ease; }
+.alti[data-hidden] { opacity: 0; transform: translateY(12px); pointer-events: none; }
+
+/* ---------- Track (projects) ---------- */
+.track { background: var(--track); }
+.lanes { background-image: repeating-linear-gradient(90deg, transparent 0 calc(100% / 8 - 2px), var(--lane-line) calc(100% / 8 - 2px) calc(100% / 8)); }
+.watch { background: var(--watch-bg); color: var(--watch-fg); border-radius: 28px; border: 1px solid var(--line); }
+.watch .l { color: var(--watch-muted); }
+.watch .v { font-family: var(--font-display); font-weight: 800; line-height: .9; font-size: clamp(30px, 3.4vw, 50px); color: var(--watch-volt); overflow-wrap: anywhere; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.course { position: fixed; right: 8px; top: 50%; transform: translateY(-50%); z-index: 20; }
+.split-row { transition: background-color .15s ease; }
+.split-row:hover { background: var(--surface); }
+
+.chip { min-height: 42px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); font: inherit; font-size: 16px; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+.chip:hover { border-color: var(--fg); }
+.chip[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+
+.post { max-width: 64ch; }
+.post h2 { font-family: var(--font-display); font-size: 30px; font-weight: 700; margin: 2em 0 .5em; }
 .post p, .post ul, .post ol { margin: 0 0 1.1em; }
-.post ul { list-style: disc; padding-left: 1.3em; } .post ol { list-style: decimal; padding-left: 1.3em; }
-.post li { margin: .3em 0; }
-.post a { text-decoration: underline; text-underline-offset: 3px; color: var(--paper); }
-.post strong { font-weight: 600; }
-.post table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 1.5em 0; display: block; overflow-x: auto; }
-.post th, .post td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line-dark); white-space: nowrap; }
-.post blockquote { border-left: 2px solid var(--paper-soft); padding-left: 1em; color: var(--paper-soft); }
-.post hr { border: 0; border-top: 1px solid var(--line-dark); margin: 2em 0; }
-.post code { font-family: var(--font-mono); font-size: .9em; }
+.post ul { list-style: disc; padding-left: 1.3em; }
+.post a { color: var(--accent); text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .streaks { display: none; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: var(--surface); color: var(--fg); }
+}
